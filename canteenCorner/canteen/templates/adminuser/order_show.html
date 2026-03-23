@@ -1,0 +1,110 @@
+{% include "adminuser/header.html" %}
+<main id="main" class="main">
+
+  <div class="card">
+    <div class="card-body">
+
+      <div class="pagetitle mt-4">
+        <h1>Manage Order</h1>
+      </div>
+
+      <table class="table table-bordered border-primary mt-5">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Total Price</th>
+            <th>Time</th>
+            <th>Date</th>
+            <th>Food Name (All Products)</th>
+            <th>Quantity</th>
+            <th>Department</th>
+            <th>Class_room</th>
+            <th>Order Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for order in data %}
+          <tr>
+
+            <!-- USER -->
+            <td>{{ order.payment.username.firstname }}</td>
+
+            <!-- TOTAL -->
+            <td>{{ order.payment.total_price }}</td>
+
+            <!-- PICKUP TIME -->
+            <td>{{ order.payment.time }}</td>
+
+            <!-- DATE -->
+            <td>{{ order.payment.created }}</td>
+
+            <!-- ALL PRODUCTS -->
+            <td>
+              {% for item in order.payment.items.all %}
+                {{ item.fooddata.foodname }} <br>
+              {% endfor %}
+            </td>
+
+            <!-- ALL QUANTITY -->
+            <td>
+              {% for item in order.payment.items.all %}
+                {{ item.quantity }} <br>
+              {% endfor %}
+            </td>
+            <td>{{ order.department }}</td>
+            <td>{{ order.room }}</td>
+
+            <!-- STATUS -->
+            <td>
+              {% if order.status %}
+                <span class="text-success">Completed</span>
+              {% else %}
+                <span class="text-warning">Pending</span>
+              {% endif %}
+            </td>
+            <td>
+
+{% if order.status == "pending" %}
+
+    <a href="{% url 'update_order_status' order.id 'approved' %}"
+       class="btn btn-success btn-sm">Approve</a>
+
+    <a href="{% url 'update_order_status' order.id 'rejected' %}"
+       class="btn btn-danger btn-sm">Reject</a>
+
+{% elif order.status == "approved" %}
+
+    <a href="{% url 'update_order_status' order.id 'out_delivery' %}"
+       class="btn btn-warning btn-sm">Out Delivery</a>
+
+{% elif order.status == "out_delivery" %}
+
+    <a href="{% url 'update_order_status' order.id 'delivered' %}"
+       class="btn btn-primary btn-sm">Delivered</a>
+
+{% else %}
+
+    <span class="text-muted">No Action</span>
+
+{% endif %}
+
+</td>
+
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- Footer -->
+<footer id="footer" class="footer">
+  <div class="copyright">
+    &copy; Copyright <strong><span>NiceAdmin</span></strong>. All Rights Reserved
+  </div>
+</footer>

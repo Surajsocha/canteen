@@ -1,0 +1,289 @@
+{% include 'header.html'%}
+
+
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews</title>
+    <style>
+        /* CSS Variables for easy customization */
+        :root {
+            --primary-color: #4a90e2;
+            --text-dark: #333;
+            --text-light: #777;
+            --star-color: #ffcc00;
+            --bg-color: black;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin-top: 90px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            color: var(--text-dark);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Review Grid */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* Review Card */
+        .review-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .user-details h4 {
+            margin: 0;
+            color: var(--text-dark);
+        }
+
+        .user-details span {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .rating {
+            color: var(--star-color);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            color: var(--text-light);
+            line-height: 1.6;
+            font-style: italic;
+        }
+               .star-rating {
+  display: flex;
+  flex-direction: row-reverse; /* Allows us to highlight previous stars */
+  justify-content: flex-end;
+}
+
+/* Hide the actual radio circles */
+.star-rating input {
+  display: none;
+}
+
+/* Default star style */
+.star-rating label {
+  font-size: 2rem;
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+/* Hover and Checked effects */
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label {
+  color: #f5b301; /* Gold color */
+}
+
+/* Layout Styling */
+.review-container {
+  max-width: 400px;
+  margin: 20px auto;
+  font-family: sans-serif;
+}
+
+textarea {
+  width: 100%;
+  height: 100px;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+<body>
+    <br>
+    <br>
+
+    <div class="container">
+        <div class="header">
+            <h1>What Our Clients Say</h1>
+            <p>Read the latest feedback from our community.</p>
+        </div>
+        <div class="reviews-grid" id="slider">
+    {% for i in user %}
+    <div class="review-card">
+        <div class="user-info">
+            <div class="user-avatar">{{ i.user.firstname|slice:":1" }}</div>
+            <div class="user-details">
+                <h4>{{ i.user.firstname }}</h4>
+                <span>Verified Buyer</span>
+            </div>
+        </div>
+        <div class="rating">
+            {% for g in '12345' %}
+                {% if forloop.counter <= i.rate %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#ffcc00" viewBox="0 0 16 16">
+                        <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                    </svg>
+                {% else %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#ccc" viewBox="0 0 16 16">
+                        <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                    </svg>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <p class="review-text">"{{ i.message }}"</p>
+    </div>
+    {% endfor %}
+</div>
+        
+<div class="review-container">
+  <h2>Leave a Review</h2>
+  
+  <form action="#" method="POST">
+    {% csrf_token %}
+    <div class="star-rating">
+      <input type="radio" id="star5" name="rating" value="5" />
+      <label for="star5" title="5 stars">★</label>
+      <input type="radio" id="star4" name="rating" value="4" />
+      <label for="star4" title="4 stars">★</label>
+      <input type="radio" id="star3" name="rating" value="3" />
+      <label for="star3" title="3 stars">★</label>
+      <input type="radio" id="star2" name="rating" value="2" />
+      <label for="star2" title="2 stars">★</label>
+      <input type="radio" id="star1" name="rating" value="1" />
+      <label for="star1" title="1 star">★</label>
+    </div>
+
+    <textarea name="comment" placeholder="Write your thoughts here..." required></textarea>
+    
+    <button type="submit">Submit Review</button>
+  </form>
+  
+</div>
+        
+    </div>
+
+</body>
+</html>
+{% include 'footer.html'%}
+
+<style>
+    /* Review Slider Container */
+.reviews-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 25px;
+    padding: 20px 10px;
+    width: 100%;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Hide scrollbar for Firefox */
+    -ms-overflow-style: none;  /* Hide scrollbar for IE/Edge */
+}
+
+/* Hide scrollbar for Chrome/Safari */
+.reviews-grid::-webkit-scrollbar {
+    display: none;
+}
+
+/* Review Card - Fixed width for the slider */
+.review-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    min-width: 350px; /* Ensures cards don't shrink */
+    flex-shrink: 0;
+}
+</style>
+<script>
+    const slider = document.querySelector('.reviews-grid');
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    slider.addEventListener('mousedown', (e) => {
+        isDown = true;
+        slider.classList.add('active');
+        startX = e.pageX - slider.offsetLeft;
+        scrollLeft = slider.scrollLeft;
+    });
+    slider.addEventListener('mouseleave', () => {
+        isDown = false;
+    });
+    slider.addEventListener('mouseup', () => {
+        isDown = false;
+    });
+    slider.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - slider.offsetLeft;
+        const walk = (x - startX) * 2; // Scroll speed
+        slider.scrollLeft = scrollLeft - walk;
+    });
+</script>

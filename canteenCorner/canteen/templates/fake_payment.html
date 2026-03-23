@@ -1,0 +1,161 @@
+{% include 'header.html'%}
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<div class="payment-container">
+        <h2 class="payment-header">💳 Payment Gateway</h2>
+    
+        <form id="payment-form" method="POST" action="{% url 'confirm' total_price payment.id %}">
+            {% csrf_token %}
+    
+            <div class="payment-details">
+                <p><strong>Name: <span style="position:relative;left:50px;">{{user.firstname}}</span></strong></p>
+                <p><strong>Email:<span style="position:relative;left:58px;">{{user.email}}</span></strong></p>
+                <p class="total-amount">Total Amount: {{total_price}}</p>
+                <h3>Address / Student Details</h3>
+
+<div class="address-section">
+
+    <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="full_name" value="{{ user.firstname }}" placeholder="Enter full name" required>
+    </div>
+
+    <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" name="phone" value="{{ user.phone }}" placeholder="Enter Phone Number" required>
+    </div>
+
+    <div class="form-group">
+        <label>Department</label>
+        <input type="text" name="department"value="{{ user.department }}" placeholder="e.g. BCA / IT / CS" required>
+    </div>
+
+    <div class="form-group">
+        <label>Class Room Number</label>
+        <input type="text" name="class_room" placeholder="e.g. Room 204" required   >
+    </div>
+
+    </div>
+                <h3 >Select Payment Method</h3>
+                <div class="payment-options">
+                    <label>
+                        <input type="radio" name="payment_method" value="cod" required> Cash on Delivery (COD)
+                    </label>
+                </div>
+    
+                <button type="submit" class="btn-payment">Proceed to Payment</button>
+            </div>
+            
+        </form>
+    </div>
+    
+    <style>
+        .payment-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            width: 450px;
+            text-align: center;
+            margin: auto;
+        }
+        .payment-header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+            border-radius: 10px 10px 0 0;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .payment-details {
+            padding: 20px;
+            text-align: left;
+        }
+        .payment-details p {
+            font-size: 16px;
+            margin: 8px 0;
+        }
+        .total-amount {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .payment-options {
+            margin: 15px 0;
+            text-align: left;
+        }
+        .payment-options label {
+            display: block;
+            font-size: 16px;
+            margin: 5px 0;
+        }
+        .btn-payment {
+            display: block;
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            text-align: center;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-payment:hover {
+            background-color: #218838;
+        }
+        .address-section {
+    margin: 15px 0;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.address-section h3 {
+    margin-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 9px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .payment-container {
+        width: 95%;
+    }
+}
+    </style>
+    
+{% include 'footer.html'%}

@@ -1,0 +1,94 @@
+{% include "header.html" %}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background:#f5f7fa;
+}
+.order-card{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+.status-badge{
+    font-size:14px;
+    padding:6px 12px;
+    border-radius:20px;
+}
+</style>
+
+<div class="container mt-5 pt-5">
+
+    <h2 class="mb-4">🧾 My Orders</h2>
+
+    {% if orders %}
+
+        {% for order in orders %}
+        <div class="card order-card">
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between flex-wrap">
+
+                    <div>
+                        <h5 class="mb-1">
+                            Order #{{ order.id }}
+                        </h5>
+                        <small class="text-muted">
+                            {{ order.payment.created }}
+                        </small>
+                    </div>
+
+                    <div>
+                        {% if order.status == "pending" %}
+                            <span class="badge bg-warning text-dark status-badge">Pending</span>
+                        {% elif order.status == "approved" %}
+                            <span class="badge bg-success status-badge">Approved</span>
+                        {% elif order.status == "out_delivery" %}
+                            <span class="badge bg-info status-badge">🚚 Out for Delivery</span>
+                        {% elif order.status == "delivered" %}
+                            <span class="badge bg-primary status-badge">Delivered</span>
+                        {% elif order.status == "rejected" %}
+                            <span class="badge bg-danger status-badge">Rejected</span>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <h6>🍽 Products:</h6>
+
+                <div class="row">
+                    {% for item in order.payment.items.all %}
+                    <div class="col-md-6 mb-2">
+                        <div class="p-2 border rounded bg-light">
+                            <strong>{{ item.fooddata.foodname }}</strong>
+                            <br>
+                            Quantity: {{ item.quantity }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <hr>
+
+                <div class="d-flex justify-content-between">
+                    <strong>Total: ₹{{ order.payment.total_price }}</strong>
+                    <span>Pickup Time: {{ order.payment.time }}</span>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    {% else %}
+        <div class="alert alert-info">
+            No orders found.
+        </div>
+    {% endif %}
+
+</div>
+
+{% include "footer.html" %}

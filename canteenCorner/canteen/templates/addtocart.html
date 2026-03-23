@@ -1,0 +1,95 @@
+{% include "header.html" %}
+<link rel="stylesheet" href="../static/css/addtocart.css">
+<div style="display: flex; justify-content:center;">
+<div class="cart-container">
+
+    <!-- LEFT : CART ITEMS -->
+    <div class="cart-items">
+        <h2>Your Tray</h2>
+
+        {% if cart %}
+            {% for i in cart %}
+            <div class="item">
+                <img src="{{ i.fooddata.image.url }}" alt="{{ i.fooddata.foodname }}">
+
+                <div class="item-details">
+                    <h3>{{ i.fooddata.foodname }}</h3>
+                    <p>{{ i.fooddata.description }}</p>
+                    <span class="price">₹ {{ i.fooddata.price }}</span>
+                </div>
+<style>
+    a:hover{
+        text-decoration: none;
+    }
+</style>
+               <div class="quantity-controls">
+
+    <a href="{% url 'update_quantity' i.id 'minus' %}" 
+       class="qty-btn minus">−</a>
+
+    <input type="number" class="qty-input" value="{{ i.quantity }}" readonly>
+
+    <a href="{% url 'update_quantity' i.id 'plus' %}" 
+       class="qty-btn plus">+</a>
+
+</div>
+
+<span class="item-total" id="item-total-{{ i.id }}" style="display:none;">
+    {{ i.total_price }}
+</span>
+
+
+                <a href="{% url 'item_delete' i.id %}" style="margin-left: 20px; color:rgb(204, 6, 6);">
+                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-trash3" viewBox="0 0 16 16">
+  <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/>
+</svg>
+                </a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>Your cart is empty</p>
+        {% endif %}
+    </div>
+
+    
+    <div class="cart-summary">
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <span>₹ {{ sub_totle }}</span>
+        </div>
+
+        <div class="summary-row">
+            <span>Tax (5%)</span>
+            <span>₹ {{ tax }}</span>
+        </div>
+
+        <hr>
+        <form action="{% url 'payment'%}" method="POST">
+            {% csrf_token %}
+            <div class="summary-row total">
+            <span>Total</span>
+            <span style="position: relative; left:205px; font-weight:bolder; color:black;">₹</span><input value="{{total_price}}" name="total_price" style="font-weight: bolder;text-align:end; border-width:0px;">
+        </div>
+            <label>Pickup Time:</label>
+            <select name="pickup_time" required>
+                <option selected disabled value="">As soon as possible</option>
+                <option value="15">In 15 mins</option>
+                <option value="30">In 30 mins</option>
+            </select>
+
+            <button type="submit" class="checkout-btn">
+                Confirm Order
+            </button>
+        </form>
+    </div>
+
+</div>
+</div>
+<br>
+<br>
+<br>
+<br>
+
+{% include "footer.html"%}

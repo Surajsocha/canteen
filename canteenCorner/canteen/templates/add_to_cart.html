@@ -1,0 +1,208 @@
+{% include 'header.html'%}
+<style>
+    .cart-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+    .cart-item img {
+        width: 80px;
+        height: 100px;
+        object-fit: cover;
+        margin-right: 15px;
+    }
+
+    .cart-item h3 {
+        margin: 0;
+        font-size: 18px;
+    }
+
+    .price {
+        font-size: 16px;
+        color: #28a745;
+    }
+
+    .quantity-controls {
+        display: flex;
+        align-items: center;
+    }
+
+    .quantity-controls button {
+        padding: 5px 10px;
+        margin: 0 5px;
+        font-size: 16px;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .quantity-controls input {
+        width: 50px;
+        text-align: center;
+        font-size: 16px;
+        border: 1px solid #ddd;
+        padding: 5px;
+        margin: 0 5px;
+    }
+
+    .delete-btn {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    .delete-btn:hover {
+        background-color: #c82333;
+    }
+</style>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+    <div class="container">
+        <h1>Your Cart</h1>
+
+        {% if cart %}
+        <div class="cart-items">
+            {% for item in cart %}
+            <div class="cart-item" id="item-{{ item.id }}">
+                <img src="{{ item.fooddata.image.url }}" alt="{{ item.fooddata.foodname }}">
+                <div>
+                    <h3>{{ item.fooddata.foodname }} ({{ item.quantity }})</h3>
+                    <p class="price">Price: <span id="price-{{ item.id }}">{{ item.total_price }}</span></p>
+                </div>
+                <div class="quantity-controls">
+                    {% comment %} <button class="decrement-btn" data-id="{{ item.id }}">-</button> {% endcomment %}
+                    <input type="number" value="{{ item.quantity }}" min="1" class="quantity-input" data-id="{{ item.id }}">
+                    {% comment %} <button class="increment-btn" id="imndata" data-id="{{ item.id }}">+</button> {% endcomment %}
+                </div>
+                <form action="" method="post">
+                    {% csrf_token %}
+                    <button class="delete-btn" type="submit">Delete</button>
+                </form>
+                <a href="" class="btn-buy btn btn-primary">Buy Now</a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="total-price">
+            <h3>Total Price: $ <span id="total-price">{{ total_price }}</span></h3>
+        </div>
+
+        
+        {% else %}
+        <p class="empty-cart">Your cart is empty!</p>
+        {% endif %}
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded'), function () {
+
+            function updateCartItem(itemId, quantity) {
+                fetch(`/update-cart-item/${itemId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    },
+                    body: JSON.stringify({ quantity: quantity })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById(`price-${itemId}`).textContent = data.item_price;
+                        document.getElementById('total-price').textContent = data.total_price;
+                    }
+                })
+                .catch(error => console.error('Error updating cart item:', error));
+            }
+        
+    
+            function deleteCartItem(itemId) {
+                fetch(`/delete-cart-item/${itemId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById(`item-${itemId}`).remove();
+                        document.getElementById('total-price').textContent = data.total_price;
+                    }
+                })
+                .catch(error => console.error('Error deleting item:', error));
+            }
+            
+    
+            // Increment Quantity
+            document.querySelectorAll('.increment-btn').forEach(button => {
+                button.addEventListener('click', function () {
+                    const itemId = button.getAttribute('data-id');
+                    const input = document.querySelector(`.quantity-input[data-id="${itemId}"]`);
+                    let quantity = parseInt(input.value) + 1;
+                    input.value = quantity;
+                    updateCartItem(itemId, quantity);
+                });
+            });
+    
+            // Decrement Quantity
+            
+                document.getElementById("imndata").addEventListener('click', function () {
+                    const itemId = button.getAttribute('data-id');
+                    const input = document.querySelector(`.quantity-input[data-id="${itemId}"]`);
+                    let quantity = Math.max(1, parseInt(input.value) - 1);
+                    input.value = quantity;
+                    updateCartItem(itemId, quantity);
+                });
+            
+        
+    
+            // Delete Cart Item
+            document.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', function () {
+                    const itemId = button.getAttribute('data-id');
+                    deleteCartItem(itemId);
+                });
+            });
+    
+            // Buy Now Button - Fake Payment Integration
+            document.addEventListener('DOMContentLoaded', function () {
+                document.getElementById('buy-now-btn').addEventListener('click', function () {
+                    fetch('/fake-payment/', {  // सही URL सेट करें
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': '{{ csrf_token }}'  // CSRF Token सही से पास करें
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            window.location.href = `/order-confirmation/${data.order_id}/`;  // Order Confirmation पेज पर रीडायरेक्ट करें
+                        } else {
+                            alert("Payment Failed! Please try again.");
+                        }
+                    })
+                    .catch(error => console.error('Error processing payment:', error));
+                });
+            });
+    </script>
+{% include 'footer.html'%}

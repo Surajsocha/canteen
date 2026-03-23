@@ -1,0 +1,441 @@
+{% include "header.html"%}
+<!-- search baar -->
+<style>
+    .search{
+        display: flex;
+        justify-content: end;
+        position: relative;
+        left: 50px;
+    }
+    .fo_bu{
+        display: flex;
+        width: 400px;
+        background-color: #6c757d;
+        border-radius: 50px;
+        box-shadow: 0px 10px 25px;
+        overflow-y: hidden;
+    }
+    .fo_bu input{
+        flex: 1;
+        padding: 8px 20px;
+        border: none;
+        outline: none;
+        font-size: 15px;
+        border-radius: 50px 0px 0px 50px;
+    }
+    .fo_bu button{
+        padding: 8px 20px;
+        border: none;
+        font-size: 15px;
+        border-radius: 0px 50px 50px 0px;
+        color: white;
+        background: linear-gradient(#667eea,#764ba2);
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .fo_bu button:hover{
+        background: linear-gradient(#764ba2,#667eea);
+    }
+</style>
+
+<!-- Menu Start -->
+<div class="container-fluid pt-5">
+        <div class="container" style="text-align:justify;">
+            <div class="section-title">
+                <h4 class="text-primary text-uppercase" style="letter-spacing: 5px;">Menu & Pricing</h4>
+                <h1 class="display-4">Competitive Pricing</h1>
+                <div class="search">
+                    <form class="fo_bu" method="GET" action="{% url 'search'%}">
+                        <input type="search" placeholder="search..." name="q1" value="{{query}}">
+                        <button type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+            {% if data%}
+            <div class="row">
+                <div class="col-lg-6">
+                    <h1 class="mb-5">Beverages</h1>
+                  {% for i in data %}
+    {% if i.category == "Beverages" %}
+    <div class="row align-items-start mb-5 p-4 shadow-sm rounded-3 " style="border-radius:20px; margin:20px; background-color: rgb(255, 255, 255) ;">
+        <div class="col-auto">
+            <img src="{{i.image.url}}" 
+                 alt="{{i.foodname}}" 
+                 class="rounded shadow-sm"
+                 style="width: 150px; height: 150px; object-fit: cover; display: block;">
+        </div>
+
+        <div class="col px-4 d-flex flex-column">
+            <h3 class="fw-bold text-dark mb-1" style="font-family: 'Arial Black', sans-serif; letter-spacing: -0.5px;">
+                {{i.foodname}}
+            </h3>
+            
+            <div class="mb-2">
+                <span class="h4 fw-bold text-danger">₹{{i.price}}</span>
+            </div>
+
+            <p class="fw-bold text-muted mb-4" style="font-size: 0.95rem; line-height: 1.5;">
+                {{i.description}}
+            </p>
+
+            <div class="mt-auto">
+                <button class="btn btn-dark add-to-cart-btn" data-id="{{ i.id }}">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+{% endif %}
+{% endfor %}
+{% else %}
+
+<div id="no-results" class="not-found-container" style="display: none;">
+  <div class="not-found-content">
+    <div class="icon">🔍❌</div>
+    <h2>No matches found</h2>
+    <p>We couldn't find what you're looking for. Try checking your spelling or using more general keywords.</p>
+    <button onclick="clearSearch()" class="clear-btn">Clear Search</button>
+  </div>
+</div>
+
+{% endif %}
+<style>
+    .not-found-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  text-align: center;
+  background-color: #f9f9f9; /* Light background to contrast with white page */
+  border-radius: 8px;
+  border: 1px dashed #ccc;
+  margin-top: 20px;
+}
+
+.not-found-content .icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.not-found-content h2 {
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+}
+
+.not-found-content p {
+  color: #666;
+  max-width: 400px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+
+.clear-btn {
+  background-color: #333;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.clear-btn:hover {
+  background-color: #555;
+}
+</style>
+
+
+<style>
+    /* Square button styling and hover animation */
+    .add-to-cart-btn {
+        letter-spacing: 1px;
+        transition: all 0.2s ease-in-out;
+        font-size: 0.9rem;
+        width: fit-content;
+    }
+
+    .add-to-cart-btn:hover {
+        background-color: #ffc107 !important; /* Changes to yellow on hover */
+        color: #000 !important;
+        transform: translateY(-2px);
+    }
+
+    /* Text polish */
+    .text-muted.fw-bold {
+        color: #6c757d !important;
+    }
+</style>
+</div>
+<div class="col-lg-6">
+                    <h1 class="mb-5">Sweets</h1>
+                   {% for i in data %}
+    {% if i.category == "Sweets" %}
+    <div class="row align-items-start mb-5 p-4 shadow-sm rounded-3 bg-white" style="border-radius:20px; margin:20px">
+        <div class="col-auto">
+            <img src="{{i.image.url}}" 
+                 alt="{{i.foodname}}" 
+                 class="rounded shadow-sm"
+                 style="width: 150px; height: 150px; object-fit: cover; display: block;">
+        </div>
+
+        <div class="col px-4 d-flex flex-column">
+            <h3 class="fw-bold text-dark mb-1" style="font-family: 'Arial Black', sans-serif; letter-spacing: -0.5px;">
+                {{i.foodname}}
+            </h3>
+            
+            <div class="mb-2">
+                <span class="h4 fw-bold text-danger">₹{{i.price}}</span>
+            </div>
+
+            <p class="fw-bold text-muted mb-4" style="font-size: 0.95rem; line-height: 1.5;">
+                {{i.description}}
+            </p>
+
+            <div class="mt-auto">
+                <button class="btn btn-dark add-to-cart-btn" data-id="{{ i.id }}">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+{% endfor %}
+
+<style>
+    /* Square button styling and hover animation */
+    .add-to-cart-btn {
+        letter-spacing: 1px;
+        transition: all 0.2s ease-in-out;
+        font-size: 0.9rem;
+        width: fit-content;
+    }
+
+    .add-to-cart-btn:hover {
+        background-color: #ffc107 !important; /* Changes to yellow on hover */
+        color: #000 !important;
+        transform: translateY(-2px);
+    }
+
+    /* Text polish */
+    .text-muted.fw-bold {
+        color: #6c757d !important;
+    }
+</style>
+</div>
+<div class="col-lg-6">
+                    <h1 class="mb-5">Chinese</h1>
+                   {% for i in data %}
+    {% if i.category == "Chinese" %}
+    <div class="row align-items-start mb-5 p-4 shadow-sm rounded-3 bg-white"style="border-radius:20px; margin:20px">
+        <div class="col-auto">
+            <img src="{{i.image.url}}" 
+                 alt="{{i.foodname}}" 
+                 class="rounded shadow-sm"
+                 style="width: 150px; height: 150px; object-fit: cover; display: block;">
+        </div>
+
+        <div class="col px-4 d-flex flex-column">
+            <h3 class="fw-bold text-dark mb-1" style="font-family: 'Arial Black', sans-serif; letter-spacing: -0.5px;">
+                {{i.foodname}}
+            </h3>
+            
+            <div class="mb-2">
+                <span class="h4 fw-bold text-danger">₹{{i.price}}</span>
+            </div>
+
+            <p class="fw-bold text-muted mb-4" style="font-size: 0.95rem; line-height: 1.5;">
+                {{i.description}}
+            </p>
+
+            <div class="mt-auto">
+                   <button 
+    class="btn btn-dark add-to-cart-btn"
+    data-id="{{ i.id }}">
+    Add to Cart
+</button>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+{% endfor %}
+
+<style>
+    /* Square button styling and hover animation */
+    .add-to-cart-btn {
+        letter-spacing: 1px;
+        transition: all 0.2s ease-in-out;
+        font-size: 0.9rem;
+        width: fit-content;
+    }
+
+    .add-to-cart-btn:hover {
+        background-color: #ffc107 !important; /* Changes to yellow on hover */
+        color: #000 !important;
+        transform: translateY(-2px);
+    }
+
+    /* Text polish */
+    .text-muted.fw-bold {
+        color: #6c757d !important;
+    }
+</style>
+</div>
+<div class="col-lg-6">
+                    <h1 class="mb-5">Fast Food</h1>
+                    {% for i in data %}
+    {% if i.category == "Fast Food" %}
+    <div class="row align-items-start mb-5 p-4 shadow-sm rounded-3 bg-white" style="border-radius:20px; margin:20px">
+        <div class="col-auto">
+            <img src="{{i.image.url}}" 
+                 alt="{{i.foodname}}" 
+                 class="rounded shadow-sm"
+                 style="width: 150px; height: 150px; object-fit: cover; display: block;">
+        </div>
+
+        <div class="col px-4 d-flex flex-column">
+            <h3 class="fw-bold text-dark mb-1" style="font-family: 'Arial Black', sans-serif; letter-spacing: -0.5px;">
+                {{i.foodname}}
+            </h3>
+            
+            <div class="mb-2">
+                <span class="h4 fw-bold text-danger">₹{{i.price}}</span>
+            </div>
+
+            <p class="fw-bold text-muted mb-4" style="font-size: 0.95rem; line-height: 1.5;">
+                {{i.description}}
+            </p>
+
+            <div class="mt-auto">
+                   <button 
+    class="btn btn-dark add-to-cart-btn"
+    data-id="{{ i.id }}">
+    Add to Cart
+</button>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+{% endfor %}
+
+
+<style>
+    /* Square button styling and hover animation */
+    .add-to-cart-btn {
+        letter-spacing: 1px;
+        transition: all 0.2s ease-in-out;
+        font-size: 0.9rem;
+        width: fit-content;
+    }
+
+    .add-to-cart-btn:hover {
+        background-color: #ffc107 !important; /* Changes to yellow on hover */
+        color: #000 !important;
+        transform: translateY(-2px);
+    }
+
+    /* Text polish */
+    .text-muted.fw-bold {
+        color: #6c757d !important;
+    }
+</style>
+</div>
+<div class="col-lg-6">
+                    <h1 class="mb-5">Packets</h1>
+                     {% for i in data %}
+    {% if i.category == "Packets" %}
+    <div class="row align-items-start mb-5 p-4 shadow-sm rounded-3 bg-white" style="border-radius:20px; margin:20px">
+        <div class="col-auto">
+            <img src="{{i.image.url}}" 
+                 alt="{{i.foodname}}" 
+                 class="rounded shadow-sm"
+                 style="width: 150px; height: 150px; object-fit: cover; display: block;">
+        </div>
+
+        <div class="col px-4 d-flex flex-column">
+            <h3 class="fw-bold text-dark mb-1" style="font-family: 'Arial Black', sans-serif; letter-spacing: -0.5px;">
+                {{i.foodname}}
+            </h3>
+            
+            <div class="mb-2">
+                <span class="h4 fw-bold text-danger">₹{{i.price}}</span>
+            </div>
+
+            <p class="fw-bold text-muted mb-4" style="font-size: 0.95rem; line-height: 1.5;">
+                {{i.description}}
+            </p>
+
+            <div class="mt-auto">
+                <button 
+    class="btn btn-dark add-to-cart-btn"
+    data-id="{{ i.id }}">
+    Add to Cart
+</button>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+{% endfor %}
+
+<style>
+    /* Square button styling and hover animation */
+    .add-to-cart-btn {
+        letter-spacing: 1px;
+        transition: all 0.2s ease-in-out;
+        font-size: 0.9rem;
+        width: fit-content;
+    }
+
+    .add-to-cart-btn:hover {
+        background-color: #ffc107 !important; /* Changes to yellow on hover */
+        color: #000 !important;
+        transform: translateY(-2px);
+    }
+
+    /* Text polish */
+    .text-muted.fw-bold {
+        color: #6c757d !important;
+    }
+</style>
+</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu End -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".add-to-cart-btn").forEach(btn => {
+
+        btn.addEventListener("click", function () {
+
+            let foodId = this.getAttribute("data-id");
+
+            fetch(`/addtocart/${foodId}/`, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": "{{ csrf_token }}"
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+
+                console.log(data); // DEBUG
+
+                if (data.status === "success") {
+                    btn.innerText = `Added (${data.quantity}) ✅`;
+                }
+
+                if (data.status === "login_required") {
+                    window.location.href = "/login/";
+                }
+
+            });
+
+        });
+
+    });
+
+});
+</script>
+
+ {% include "footer.html"%}
